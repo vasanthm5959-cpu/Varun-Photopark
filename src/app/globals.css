@@ -1,0 +1,250 @@
+@import "tailwindcss";
+
+/*
+ * PhotoPark design tokens ("Ink meets Paper"), extracted from the Stitch exports.
+ * Edit colours, radii, type and spacing HERE only.
+ *
+ * BRAND ACCENT: change `--brand` below and every red in the site follows
+ * (hover tints, deep/light variants and the gradient are all derived from it).
+ */
+:root {
+  /* The single brand accent. Stitch uses #E60000; the logo artwork is ~#F20000. */
+  --brand: #e60000;
+}
+
+@theme {
+  /* ---- Colour: surfaces & text ------------------------------------------ */
+  --color-ink-black: #0e0e12;
+  --color-paper-white: #f5f1ea;
+  --color-paper-90: #e6e2db;
+  --color-paper-80: #c9c6c0;
+  --color-paper-50: #797771;
+  --color-paper-30: #484742;
+  --color-neutral-10: #1b1b1f;
+  --color-neutral-20: #303034;
+  --color-neutral-70: #acaab0;
+
+  /* ---- Colour: brand accent (all derived from --brand) ------------------ */
+  --color-brand: var(--brand);
+  /* Derived with relative colour syntax so they track --brand. At --brand:#E60000
+     they reproduce the Stitch values shown in each comment (within rounding). */
+  /* Stitch "primary-40" (#B80000): deeper red used in the closing gradient. */
+  --color-brand-deep: oklch(from var(--brand) calc(l - 0.09) calc(c * 0.85) h);
+  /* Stitch "light-primary" (#C40000): AA-safe red text/links on paper. */
+  --color-light-primary: oklch(from var(--brand) calc(l - 0.066) calc(c * 0.89) h);
+  /* Stitch "dark-primary" (#FF4D4D): lighter red for buttons on ink. */
+  --color-dark-primary: oklch(from var(--brand) calc(l + 0.092) calc(c * 0.9) calc(h - 4));
+  /* Stitch "primary-90" (#FFDAD6): pale tint for hover states. */
+  --color-brand-tint: oklch(from var(--brand) 0.918 0.042 calc(h - 4));
+
+  /* ---- Colour: CMYK registration accents (used sparingly) --------------- */
+  --color-cyan: #00aeef;
+  --color-yellow: #ffd60a;
+
+  /* ---- Colour: light (paper) and dark (ink) semantic roles -------------- */
+  --color-light-on-primary: #ffffff;
+  --color-light-surface: #f5f1ea;
+  --color-light-surface-container: #e6e2db;
+  --color-light-on-surface: #0e0e12;
+  --color-light-on-surface-variant: #484742;
+  --color-light-outline: #c9c6c0;
+  --color-dark-on-primary: #09090b;
+  --color-dark-surface: #0e0e12;
+  --color-dark-surface-container: #1b1b1f;
+  --color-dark-on-surface: #f5f1ea;
+  --color-dark-on-surface-variant: #acaab0;
+  --color-dark-outline: #303034;
+
+  /* ---- Radii ------------------------------------------------------------ */
+  --radius-sm: 4px;
+  --radius-base: 12px; /* Stitch "DEFAULT" */
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --radius-xl: 32px;
+
+  /* ---- Spacing (gutters, section rhythm, page margin) ------------------- */
+  --spacing-gutter-xs: 4px;
+  --spacing-gutter-sm: 8px;
+  --spacing-gutter-md: 16px;
+  --spacing-gutter-lg: 24px;
+  --spacing-gutter-xl: 32px;
+  --spacing-section: 96px;
+  --spacing-page-margin: 48px;
+
+  /* ---- Fonts (loaded in layout.tsx via next/font) ----------------------- */
+  --font-display: var(--font-space-grotesk), sans-serif;
+  --font-headline: var(--font-space-grotesk), sans-serif;
+  --font-title: var(--font-space-grotesk), sans-serif;
+  --font-serif: var(--font-instrument-serif), serif;
+  --font-body: var(--font-inter), sans-serif;
+  --font-label: var(--font-inter), sans-serif;
+
+  /* ---- Type scale ------------------------------------------------------- */
+  --text-display-xl: 72px;
+  --text-display-xl--line-height: 76px;
+  --text-display-xl--letter-spacing: -2.2px;
+  --text-display-xl--font-weight: 700;
+  --text-display-xl-mobile: 32px;
+  --text-display-xl-mobile--line-height: 36px;
+  --text-display-xl-mobile--letter-spacing: -1px;
+  --text-display-xl-mobile--font-weight: 700;
+  --text-display-lg: 56px;
+  --text-display-lg--line-height: 62px;
+  --text-display-lg--letter-spacing: -1.6px;
+  --text-display-lg--font-weight: 700;
+  --text-display-lg-mobile: 32px;
+  --text-display-lg-mobile--line-height: 36px;
+  --text-display-lg-mobile--letter-spacing: -0.8px;
+  --text-display-lg-mobile--font-weight: 700;
+  --text-display-md: 40px;
+  --text-display-md--line-height: 44px;
+  --text-display-md--letter-spacing: -1px;
+  --text-display-md--font-weight: 700;
+  --text-display-md-mobile: 28px;
+  --text-display-md-mobile--line-height: 32px;
+  --text-display-md-mobile--letter-spacing: -0.6px;
+  --text-display-md-mobile--font-weight: 700;
+  --text-serif-accent: 72px;
+  --text-serif-accent--line-height: 76px;
+  --text-serif-accent--letter-spacing: -0.5px;
+  --text-serif-accent--font-weight: 400;
+  --text-serif-accent-mobile: 32px;
+  --text-serif-accent-mobile--line-height: 36px;
+  --text-serif-accent-mobile--letter-spacing: -0.2px;
+  --text-serif-accent-mobile--font-weight: 400;
+  --text-headline-lg: 32px;
+  --text-headline-lg--line-height: 38px;
+  --text-headline-lg--letter-spacing: -0.8px;
+  --text-headline-lg--font-weight: 700;
+  --text-headline-md: 24px;
+  --text-headline-md--line-height: 30px;
+  --text-headline-md--letter-spacing: -0.4px;
+  --text-headline-md--font-weight: 600;
+  --text-title-md: 18px;
+  --text-title-md--line-height: 24px;
+  --text-title-md--letter-spacing: -0.2px;
+  --text-title-md--font-weight: 600;
+  --text-body-lg: 18px;
+  --text-body-lg--line-height: 28px;
+  --text-body-lg--letter-spacing: 0px;
+  --text-body-lg--font-weight: 400;
+  --text-body-md: 16px;
+  --text-body-md--line-height: 24px;
+  --text-body-md--letter-spacing: 0px;
+  --text-body-md--font-weight: 400;
+  --text-label-lg: 14px;
+  --text-label-lg--line-height: 20px;
+  --text-label-lg--letter-spacing: 0.2px;
+  --text-label-lg--font-weight: 600;
+  --text-label-sm: 12px;
+  --text-label-sm--line-height: 16px;
+  --text-label-sm--letter-spacing: 0.4px;
+  --text-label-sm--font-weight: 500;
+
+  /* ---- Motion ----------------------------------------------------------- */
+  --ease-state-change: ease-out;
+  --ease-surface-enter: cubic-bezier(0.2, 0, 0, 1);
+  --ease-hover-zoom: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Durations from the design system (150ms / 350ms / 500ms). */
+@utility duration-state-change {
+  transition-duration: 150ms;
+}
+@utility duration-surface-enter {
+  transition-duration: 350ms;
+}
+@utility duration-hover-zoom {
+  transition-duration: 500ms;
+}
+
+/* ---- Base ---------------------------------------------------------------- */
+html {
+  background: var(--color-dark-surface);
+  scroll-padding-top: 6rem; /* keeps anchors clear of the floating navbar */
+}
+
+body {
+  background: var(--color-dark-surface);
+  color: var(--color-dark-on-surface);
+  font-family: var(--font-body);
+}
+
+::selection {
+  background: var(--brand);
+  color: var(--color-paper-white);
+}
+
+/* Visible keyboard focus everywhere; components can override the colour. */
+:focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 2px;
+}
+
+/* ---- Decorative patterns from the design --------------------------------- */
+
+/* Subtle editorial paper grain on dark sections */
+.studio-grain {
+  background-image: radial-gradient(rgba(245, 241, 234, 0.06) 1px, transparent 0);
+  background-size: 24px 24px;
+}
+
+/* Halftone dot accent */
+.halftone-dots {
+  background-image: radial-gradient(var(--brand) 1.25px, transparent 1.25px);
+  background-size: 10px 10px;
+}
+
+/* Smooth infinite marquee (two identical halves, so -50% loops seamlessly) */
+@keyframes marquee-scroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 42s linear infinite;
+}
+.marquee-track:hover {
+  animation-play-state: paused;
+}
+
+/* Gallery tiles fade up when the filter changes */
+@keyframes tile-enter {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+}
+.tile-enter {
+  animation: tile-enter 450ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Placeholder for owner-supplied values ({{LIKE_THIS}} in site.ts) */
+.placeholder-chip {
+  outline: 1px dashed currentColor;
+  outline-offset: 2px;
+  border-radius: 4px;
+  padding: 0 0.25em;
+  background: color-mix(in oklab, var(--color-yellow), transparent 82%);
+  overflow-wrap: anywhere;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  /* A frozen marquee would sit at its end state, so switch it off outright. */
+  .marquee-track {
+    animation: none !important;
+  }
+}
