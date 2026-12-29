@@ -26,11 +26,11 @@ export const business = {
   address: "{{ADDRESS}}",
   hours: "{{HOURS}}",
 
-  phone: "{{PHONE}}", // display format
-  phoneE164: "{{PHONE_E164}}", // for the tel: link, e.g. +15551234567
-  whatsappDisplay: "{{WHATSAPP_DISPLAY}}",
-  whatsappDigits: "{{WHATSAPP_NUMBER_DIGITS_WITH_COUNTRY_CODE}}", // digits only, for wa.me
-  email: "{{EMAIL}}",
+  phone: "+91 99447 78491", // display format
+  phoneE164: "+919944778491", // for the tel: link
+  whatsappDisplay: "+91 99447 78491",
+  whatsappDigits: "919944778491", // digits only, for wa.me
+  email: "photoparkmdu@gmail.com",
 
   /** Social links. Leave as "" to hide the icon; otherwise put the full https URL. */
   instagramUrl: "",
@@ -49,6 +49,13 @@ export const contactLinks = {
 /* -------------------------------------------------------------------------- */
 /* 2. SITE-WIDE                                                               */
 /* -------------------------------------------------------------------------- */
+
+/** One press spec: a single `value`, or a list of `items` (optionally with colour swatches). */
+export interface PressSpec {
+  label: string;
+  value: string;
+  items?: { text: string; swatch?: string[] }[];
+}
 
 export interface NavItem {
   label: string;
@@ -260,6 +267,7 @@ export const home = {
     "Cards & Invitations",
     "Posters & Large Format",
     "Canvas",
+    "Photo Frames",
     "Custom Products",
   ],
   /** Section heading for the bento. docs/content.md gives none, so this reuses the /services header. */
@@ -505,11 +513,31 @@ export const studioPage = {
     body: "Our production runs on a professional digital press ({{PRESS_MODEL}}), built for consistent colour, fine detail, and a wide range of media. It lets us produce everything from a single custom piece to a full run without compromising quality.",
     /** Real values only: replace each placeholder with a confirmed spec. */
     specs: [
-      { label: "Max sheet size", value: "{{SPEC_MAX_SHEET}}" },
-      { label: "Print resolution", value: "{{SPEC_RESOLUTION}}" },
-      { label: "Ink/toner type", value: "{{SPEC_INK}}" },
-      { label: "Media range", value: "{{SPEC_MEDIA}}" },
-    ],
+      { label: "Max sheet size", value: "13 × 19 inches" },
+      { label: "Print resolution", value: "1200 DPI" },
+      {
+        label: "Electro Ink",
+        value: "",
+        items: [
+          { text: "CMYK", swatch: ["#00aeef", "#ec008c", "#ffd400", "#1a1a1a"] },
+          { text: "Vivid Green", swatch: ["#00b140"] },
+          { text: "Vivid Pink", swatch: ["#ff2d95"] },
+          { text: "Light Cyan", swatch: ["#7fd8f6"] },
+          { text: "Light Magenta", swatch: ["#f58ac4"] },
+          { text: "Orange", swatch: ["#ff7a00"] },
+          { text: "Violet", swatch: ["#7b3fe4"] },
+        ],
+      },
+      {
+        label: "Media range",
+        value: "",
+        items: [
+          { text: "Non-Tearable Sheets" },
+          { text: "Needle Point Print" },
+          { text: "Any Substrate from 90 GSM to 400 GSM" },
+        ],
+      },
+    ] as PressSpec[],
   },
   colour: {
     heading: "Colour-managed workflow",
