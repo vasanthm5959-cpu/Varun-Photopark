@@ -20,7 +20,7 @@ export const business = {
     "PhotoPark is a professional photo and digital printing studio that turns your photographs and designs into beautifully finished physical products.",
 
   /** Public site address, used for metadata, sitemap and robots. */
-  siteUrl: "https://photopark.com",
+  siteUrl: "https://photopark.online",
 
   city: "{{CITY}}",
   address: "{{ADDRESS}}",
